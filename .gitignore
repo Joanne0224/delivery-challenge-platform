@@ -1,0 +1,42 @@
+# 金鑰與連線資料：所有 .env 都不上傳，只留範本
+.env*
+!.env.example
+*.pem
+*.key
+
+# 個資與資料匯出檔
+/data/
+/backup/
+/backups/
+/recordings/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.dump
+*.sql.gz
+*backup*.json
+*備份*.json
+
+# 教學與內部文件（不公開）
+*.mp4
+*.webm
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# 部署與工具
+.vercel
+.supabase/
+.claude/
+
+# 其他
+.DS_Store
+Thumbs.db
+*.log

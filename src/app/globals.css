@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* 外送王配色（2026/11/20 使用者指定）：明亮、輕鬆，像手機遊戲的任務畫面
+   深藍只用在文字和小圖示，不當大塊底色；小字不用橘色或黃色（看不清楚） */
+:root {
+  --bg: #f3eee4; /* 暖米色：整頁背景（2026/11/23 改版，整體深一點、飽和一點） */
+  --ink: #263746; /* 力量深藍：只用在文字、小圖示，不當大塊底色 */
+  --fire: #ee6a2a; /* 突破橘：主要按鈕、選中的時段 */
+  --fire-dark: #c2501c; /* 深一階：按鈕立體陰影、強調字 */
+  --gold: #ffc21a; /* 能量黃：名次、皇冠、慶祝、進度條站點（黃底上的字用深藍） */
+  --gold-dark: #d99a00;
+  --peach: #ffe1cc; /* 數字卡淡橘 */
+  --cream: #ffeba6; /* 數字卡淡黃 */
+  --mist: #d6e6f7; /* 數字卡淡藍 */
+  --mint: #ddefd9; /* 數字卡淡綠 */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-fire: var(--fire);
+  --color-fire-dark: var(--fire-dark);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-dawn-from: var(--gold);
+  --color-peach: var(--peach);
+  --color-cream: var(--cream);
+  --color-mist: var(--mist);
+  --color-mint: var(--mint);
+  --font-game: var(--font-fredoka), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --shadow-soft: 0 10px 26px -14px rgb(194 80 28 / 0.35), 0 2px 8px -2px rgb(38 55 70 / 0.08);
+  --shadow-pop: 0 4px 0 #c2501c; /* 主要按鈕：底下一層深色，看起來立體、好按 */
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+/* 內容框與公告入口（2026/11/21）
+   內容框寬 --frame-w：28rem、平板（md）36rem、電腦（lg）約 1400px（螢幕不夠寬時左右留書籤的位置）。
+   公告書籤寬 2.75rem，位置用同一個 --frame-w 算，永遠貼齊內容框右邊緣。
+   螢幕寬 ≥ 536px（28rem＋左右各一個書籤寬）時，框外放得下書籤：內容框變成看得見的框，書籤黏在框的右邊；
+   放不下時（手機）：內容框就是整個螢幕，改用右下角的圓形按鈕。 */
+:root { --frame-w: 28rem; }
+@media (min-width: 768px) { :root { --frame-w: 36rem; } }
+@media (min-width: 1024px) { :root { --frame-w: min(1400px, calc(100vw - 7rem)); } }
+.app-frame { max-width: var(--frame-w); }
+.ann-tab { display: none; left: calc(50% + var(--frame-w) / 2); }
+@media (min-width: 536px) {
+  body { background: #ece5d8; }
+  .app-frame {
+    background: var(--bg);
+    margin-top: 24px;
+    margin-bottom: 24px;
+    min-height: calc(100vh - 48px);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px -20px rgb(38 55 70 / 0.35), 0 2px 10px -4px rgb(38 55 70 / 0.12);
+  }
+  .ann-tab { display: flex; }
+  .ann-fab { display: none; }
+}
+
+/* 排行榜頒獎台（2026/11/21）：金銀銅漸層，第 1 名加金色光暈與小星星；第 4、5 名淡突破橘。
+   空位用同色系半透明（-empty）。字一律深藍加粗。 */
+.podium-gold {
+  background:
+    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 0.95) 0 1.6px, transparent 2.8px),
+    radial-gradient(circle at 84% 18%, rgb(255 255 255 / 0.9) 0 2px, transparent 3.2px),
+    radial-gradient(circle at 88% 62%, rgb(255 255 255 / 0.8) 0 1.4px, transparent 2.6px),
+    radial-gradient(circle at 10% 70%, rgb(255 255 255 / 0.75) 0 1.2px, transparent 2.4px),
+    linear-gradient(160deg, #ffe580, #f5b800);
+  box-shadow: 0 0 0 3px rgb(255 229 128 / 0.55), 0 10px 32px -6px rgb(245 184 0 / 0.75);
+}
+.podium-silver { background: linear-gradient(160deg, #f4f7fb, #b9c4d2); box-shadow: 0 8px 22px -10px rgb(120 135 155 / 0.6); }
+.podium-bronze { background: linear-gradient(160deg, #ffd9b8, #d98a4e); box-shadow: 0 8px 22px -10px rgb(217 138 78 / 0.6); }
+.podium-fire { background: linear-gradient(120deg, #fff0e5, #ffcfae); }
+.podium-gold-empty { background: linear-gradient(160deg, rgb(255 229 128 / 0.45), rgb(245 184 0 / 0.3)); border: 2px dashed rgb(245 184 0 / 0.55); }
+.podium-silver-empty { background: linear-gradient(160deg, rgb(244 247 251 / 0.6), rgb(185 196 210 / 0.4)); border: 2px dashed rgb(150 165 185 / 0.55); }
+.podium-bronze-empty { background: linear-gradient(160deg, rgb(255 217 184 / 0.5), rgb(217 138 78 / 0.3)); border: 2px dashed rgb(217 138 78 / 0.5); }
+.podium-fire-empty { background: linear-gradient(120deg, rgb(255 240 229 / 0.6), rgb(255 207 174 / 0.4)); border: 2px dashed rgb(244 122 56 / 0.35); }
+.sparkle { animation: sparkle 1.8s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.1); } }
+
+/* 頁首：橘到黃的明亮漸層＋小星星＋速度線 */
+.dawn {
+  background:
+    radial-gradient(circle at 14% 20%, rgb(255 255 255 / 0.7) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 80% 16%, rgb(255 255 255 / 0.65) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 92% 58%, rgb(255 255 255 / 0.55) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 40% 10%, rgb(255 255 255 / 0.55) 0 1.2px, transparent 2.2px),
+    repeating-linear-gradient(-28deg, transparent 0 46px, rgb(255 255 255 / 0.13) 46px 49px, transparent 49px 110px),
+    linear-gradient(120deg, #ee6a2a 8%, #f4922c 55%, #f4b92e);
+}
+.title-glow {
+  text-shadow: 0 2px 0 rgb(194 80 28 / 0.55), 0 4px 14px rgb(38 55 70 / 0.18);
+}
+
+/* 主要按鈕按下去：陰影收起來、按鈕往下沉，像真的按鈕 */
+.btn-3d { box-shadow: 0 4px 0 var(--fire-dark); transition: transform 0.08s, box-shadow 0.08s; }
+.btn-3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--fire-dark); }
+
+/* 回報面板：從下方滑出 */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.animate-sheet { animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* 主角區的路：中間白色虛線 */
+.hero-road {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.95) 0 16px, transparent 16px 30px) center / 100% 3px no-repeat,
+    #c2501c;
+}
+
+/* 遊戲感小動畫；不想要動畫的人（系統設定）一律關掉 */
+@keyframes pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes rise-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0) rotate(-2deg); }
+  50% { transform: translate(-50%, -3px) rotate(2deg); }
+}
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); opacity: 0.9; }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.12) rotate(3deg); }
+}
+
+.animate-pop { animation: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+.animate-rise { animation: rise-in 0.35s ease-out both; }
+.animate-bob { animation: bob 1.6s ease-in-out infinite; }
+.animate-slide-in { animation: slide-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-flicker { animation: flicker 1.4s ease-in-out infinite; display: inline-block; }
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 60;
+  animation: confetti-fall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) forwards;
+}
+
+/* ❓ 問號小騎士（2026/11/24 改）：固定在右下角；手機上登入後停在 📢 公告鈕正上方（52px＋中間 10px），兩顆都不移動
+   小動作：偶爾眨眼、頭輕輕歪一下、問號泡泡上下飄；打開頁面 5 秒後慢慢騎一趟（.rider-riding，距離和時間由 use-rider-fab.ts 給） */
+.help-fab { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.ann-fab { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+@media (max-width: 535.98px) {
+  .help-fab[data-ann-beside] { bottom: calc(1rem + 52px + 10px + env(safe-area-inset-bottom)); }
+}
+.help-fab.rider-riding { will-change: transform; animation: rider-ride var(--ride-dur, 30s) ease-in-out 1 both; }
+.help-fab.rider-paused { animation-play-state: paused; }
+@keyframes rider-ride {
+  0% { transform: translateX(0); }
+  48% { transform: translateX(var(--ride-x, 0)); }
+  52% { transform: translateX(var(--ride-x, 0)); }
+  100% { transform: translateX(0); }
+}
+.rider-live .rider-eyes { transform-box: view-box; transform-origin: 50px 63px; animation: rider-blink 4.6s infinite; }
+.rider-live .rider-head { transform-box: view-box; transform-origin: 50px 84px; animation: rider-tilt 9s ease-in-out infinite; }
+.rider-live .rider-bubble { animation: rider-float 2.6s ease-in-out infinite; }
+@keyframes rider-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93% { transform: scaleY(0.12); }
+  96% { transform: scaleY(1); }
+}
+@keyframes rider-tilt {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  68% { transform: rotate(-8deg); }
+  76% { transform: rotate(6deg); }
+  83% { transform: rotate(0deg); }
+}
+@keyframes rider-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+/* 平常輕輕上下彈跳，像在騎車；減少動態效果時停住 */
+.rider-bounce { animation: rider-bounce 0.9s ease-in-out infinite; }
+@keyframes rider-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+/* 騎行時左右搖搖晃晃 */
+.rider-bounce.rider-waddling { transform-origin: 50% 92%; animation: rider-waddle 0.8s ease-in-out infinite; }
+@keyframes rider-waddle {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  25% { transform: translateY(-4px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(8deg); }
+  75% { transform: translateY(-4px) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rider-bounce, .rider-bounce.rider-waddling { animation: none; }
+  .help-fab { transition: none !important; }
+  .help-fab.rider-riding { animation: none; }
+}
+.help-spot { outline: 3px solid rgb(244 197 66 / 0.7); animation: help-pulse 1.4s ease-out infinite; }
+@keyframes help-pulse {
+  0% { outline-offset: 0; outline-color: rgb(244 197 66 / 0.8); }
+  100% { outline-offset: 10px; outline-color: rgb(244 197 66 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop, .animate-rise, .animate-bob, .animate-flicker, .animate-slide-in, .animate-sheet, .sparkle { animation: none; }
+  .rider-live .rider-eyes, .rider-live .rider-head, .rider-live .rider-bubble, .help-spot { animation: none; }
+  .confetti-piece { display: none; }
+}
+
+/* 排行榜改版階段 2（2026/11/25）：第 1 名光暈慢慢呼吸、彩帶碎片輕輕晃 */
+.podium-glow { animation: podium-glow 2.6s ease-in-out infinite; }
+@keyframes podium-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgb(255 229 128 / 0.55), 0 10px 32px -6px rgb(245 184 0 / 0.75); }
+  50% { box-shadow: 0 0 0 6px rgb(255 229 128 / 0.6), 0 14px 40px -4px rgb(245 184 0 / 0.9); }
+}
+.confetti-bit { animation: confetti-sway 2.4s ease-in-out infinite; }
+@keyframes confetti-sway { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(4px) rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .podium-glow, .confetti-bit { animation: none; }
+}
+
+/* 拿到新徽章（2026/11/25）：從小放大彈出、星星閃、字淡入；減少動態效果時全部停掉，也不灑彩帶 */
+.badge-pop { animation: badge-pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes badge-pop { 0% { transform: scale(0.15) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.15) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+.badge-star { animation: badge-star 1.6s ease-in-out infinite; }
+@keyframes badge-star { 0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(25deg); } }
+.badge-fade { animation: badge-fade 0.5s 0.35s ease-out both; }
+@keyframes badge-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .badge-pop, .badge-star, .badge-fade { animation: none; }
+  .confetti-piece { display: none; }
+}
+
+/* 右下角圓鈕往下捲淡出（2026/11/25）：減少動態效果時直接顯示或隱藏，不漸變 */
+@media (prefers-reduced-motion: reduce) {
+  .ann-fab, .help-fab { transition: none !important; }
+}
+
+/* 🎥 錄影模式：示範帳號點的元素外面留 6px 畫紅色圓角框，停 1 秒、0.3 秒淡出（位置、大小、圓角在 src/components/tap-marks.tsx） */
+.tap-mark {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  border: 5px solid #e53935;
+  box-shadow: 0 0 10px 2px rgb(229 57 53 / 0.35), inset 0 0 6px rgb(229 57 53 / 0.2);
+  pointer-events: none;
+  animation: tap-mark 1.3s linear forwards;
+}
+@keyframes tap-mark {
+  0%, 76.9% { opacity: 1; }
+  100% { opacity: 0; }
+}
